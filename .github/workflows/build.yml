@@ -10,9 +10,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Works two ways:
-      #  1) the project files are in the repo root (build.gradle exists), or
-      #  2) the repo only contains the uploaded .zip (phone friendly) - it gets unzipped here.
       - name: Find or unpack the project
         run: |
           if [ -f build.gradle ]; then
@@ -36,14 +33,3 @@ jobs:
           gradle-version: 8.14.3
 
       - name: Build jar
-        working-directory: ${{ env.PROJECT_DIR }}
-        run: gradle build --no-daemon
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: the-totem-of-null-jar
-          path: |
-            ${{ env.PROJECT_DIR }}/build/libs/*.jar
-            !${{ env.PROJECT_DIR }}/build/libs/*-sources.jar
-          if-no-files-found: error
-          
